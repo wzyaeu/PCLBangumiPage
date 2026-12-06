@@ -14,7 +14,11 @@ def build():
     if data.status_code != 200:
         print(f'init - 无法获取api数据 ({data.status_code})')
         exit()
-    json_data = json.loads(data.text)
+    try:
+        json_data = json.loads(data.text)
+    except:
+        print(f'调试信息：{data.status_code} {data.text}')
+        raise
     calendar_build(json_data)
     anime_rank_build()
     random_build()
